@@ -2,12 +2,17 @@ package music
 
 import (
 	"EdwardBot_LITE/modules"
+	"context"
+
 	"github.com/bwmarrin/discordgo"
 	"github.com/disgoorg/snowflake/v2"
-	"golang.org/x/net/context"
 )
 
 func Stop(s *discordgo.Session, m *discordgo.MessageCreate) {
+	if modules.Lavalink == nil {
+		_, _ = s.ChannelMessageSend(m.ChannelID, "Lavalink jest niedostępny, muzyka chwilowo nie działa.")
+		return
+	}
 	guildIDNode, _ := snowflake.Parse(m.GuildID)
 	player := modules.Lavalink.Player(guildIDNode)
 

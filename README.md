@@ -1,18 +1,43 @@
 # EdwardBot-LITE
 
+[![CI](https://github.com/Edward-Developers/EdwardBot_LITE/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Edward-Developers/EdwardBot_LITE/actions/workflows/ci.yml)
+
 Lekka, eksperymentalna wersja bota Discord Edward, napisana w Go
 (biblioteka discordgo), z muzyką przez Lavalink i bazą RethinkDB.
 
-Działa m.in.: `.ping`, ekonomia `.bank` / `.work` oraz odtwarzanie
-muzyki `.play` / `.stop`. Komendy `.help`, `.shop` i `.prefix` są
-jeszcze zaślepkami.
+Działa m.in.: `.ping`, `.help`, ekonomia ze sklepem (patrz niżej),
+odtwarzanie muzyki `.play <zapytanie>` / `.stop` oraz zmiana prefixu
+`.prefix <nowy>` (wymaga uprawnienia Zarządzanie serwerem).
+
+## Ekonomia i sklep
+
+- `.bank` / `.balance` — saldo monet
+- `.work` — praca za 10–69 monet, cooldown 1 h
+- `.shop` — katalog sklepu z cenami i Twoim saldem
+- `.buy <przedmiot>` — zakup, np. `.buy kawa`
+- `.inventory` / `.inv` — Twój ekwipunek
+- `.pay <@użytkownik> <kwota>` — przelew monet innemu użytkownikowi
+- `.top` — ranking 10 najbogatszych
+
+Przedmioty (katalog i ceny: `commands/economy/catalog.go`):
+
+| Przedmiot | Cena | Działanie |
+| --- | --- | --- |
+| ☕ Kawa | 100 | jednorazowy bonus +200% bazowej wypłaty przy następnym `.work`, zużywana automatycznie, może się stackować |
+| 💻 Laptop | 1000 | stały bonus +25% bazowej wypłaty do każdego `.work`, kupowany raz |
+| 🎤 Złoty mikrofon | 5000 | przedmiot prestiżowy, znaczek 🎤 w `.top`, kupowany raz |
+
+Bonusy laptopa i kawy liczą się od bazowej wypłaty `.work`
+i dodają się do siebie.
 
 ## Wymagania
 
 - Go 1.25 lub nowszy
 - RethinkDB
 - serwer Lavalink (do komend muzycznych)
-- aplikacja bota w Discord Developer Portal
+- aplikacja bota w Discord Developer Portal z włączoną intencją
+  **Message Content** (Bot > Privileged Gateway Intents) — bez niej
+  komendy prefiksowe nie widzą treści wiadomości
 
 ## Konfiguracja
 
@@ -44,3 +69,12 @@ albo zbuduj binarkę:
 go build -o EdwardBot_LITE .
 ./EdwardBot_LITE
 ```
+
+## CI
+
+Workflow [CI](https://github.com/Edward-Developers/EdwardBot_LITE/actions/workflows/ci.yml)
+uruchamia się przy pushach i pull requestach na gałęzie `dev`, `fix/**`
+i `chore/**`. Sprawdza kolejno: formatowanie (`gofmt -l .`), `go vet ./...`,
+budowanie (`go build ./...`) i testy (`go test ./...`). Wyniki przebiegów
+widać w zakładce
+[Actions](https://github.com/Edward-Developers/EdwardBot_LITE/actions).

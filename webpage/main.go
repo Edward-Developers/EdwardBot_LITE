@@ -31,11 +31,20 @@ func stats(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func Start() {
-	http.HandleFunc("/", greet)
-	http.HandleFunc("/stats", stats)
-	err := http.ListenAndServe(":"+config.WebPort, nil)
-	if err != nil {
-		return
+// Start uruchamia serwer HTTP w tle i zwraca go, żeby main mógł go
+// czysto zamknąć przez Shutdown przy sygnale zakończenia.
+func Start() *http.Server {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/", greet)
+	mux.HandleFunc("/stats", stats)
+	server := &http.Server{
+		Addr:    ":" + config.WebPort,
+		Handler: mux,
 	}
+	go func() {
+		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			fmt.Println("błąd serwera HTTP:", err)
+		}
+	}()
+	return server
 }
