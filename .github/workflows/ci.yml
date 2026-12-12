@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - dev
+      - "fix/**"
+      - "chore/**"
+  pull_request:
+    branches:
+      - dev
+      - "fix/**"
+      - "chore/**"
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Sprawdź kod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Sprawdź formatowanie
+        run: |
+          nieformatowane="$(gofmt -l .)"
+          if [ -n "$nieformatowane" ]; then
+            echo "Pliki wymagające formatowania (uruchom: gofmt -w .):"
+            echo "$nieformatowane"
+            exit 1
+          fi
+
+      - name: Sprawdź składnię i typowe błędy
+        run: go vet ./...
+
+      - name: Zbuduj projekt
+        run: go build ./...
+
+      - name: Uruchom testy
+        run: go test ./...
