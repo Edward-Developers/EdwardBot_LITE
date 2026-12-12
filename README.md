@@ -3,10 +3,30 @@
 Lekka, eksperymentalna wersja bota Discord Edward, napisana w Go
 (biblioteka discordgo), z muzyką przez Lavalink i bazą RethinkDB.
 
-Działa m.in.: `.ping`, `.help`, ekonomia `.bank` / `.work` (cooldown 1 h),
+Działa m.in.: `.ping`, `.help`, ekonomia ze sklepem (patrz niżej),
 odtwarzanie muzyki `.play <zapytanie>` / `.stop` oraz zmiana prefixu
 `.prefix <nowy>` (wymaga uprawnienia Zarządzanie serwerem).
-Komenda `.shop` jest jeszcze zaślepką.
+
+## Ekonomia i sklep
+
+- `.bank` / `.balance` — saldo monet
+- `.work` — praca za 10–69 monet, cooldown 1 h
+- `.shop` — katalog sklepu z cenami i Twoim saldem
+- `.buy <przedmiot>` — zakup, np. `.buy kawa`
+- `.inventory` / `.inv` — Twój ekwipunek
+- `.pay <@użytkownik> <kwota>` — przelew monet innemu użytkownikowi
+- `.top` — ranking 10 najbogatszych
+
+Przedmioty (katalog i ceny: `commands/economy/catalog.go`):
+
+| Przedmiot | Cena | Działanie |
+| --- | --- | --- |
+| ☕ Kawa | 100 | jednorazowy bonus +200% bazowej wypłaty przy następnym `.work`, zużywana automatycznie, może się stackować |
+| 💻 Laptop | 1000 | stały bonus +25% bazowej wypłaty do każdego `.work`, kupowany raz |
+| 🎤 Złoty mikrofon | 5000 | przedmiot prestiżowy, znaczek 🎤 w `.top`, kupowany raz |
+
+Bonusy laptopa i kawy liczą się od bazowej wypłaty `.work`
+i dodają się do siebie.
 
 ## Wymagania
 
