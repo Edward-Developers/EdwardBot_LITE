@@ -1,5 +1,7 @@
 # EdwardBot-LITE
 
+[![CI](https://github.com/Edward-Developers/EdwardBot_LITE/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/Edward-Developers/EdwardBot_LITE/actions/workflows/ci.yml)
+
 Lekka, eksperymentalna wersja bota Discord Edward, napisana w Go
 (biblioteka discordgo), z muzyką przez Lavalink i bazą RethinkDB.
 
@@ -67,3 +69,12 @@ albo zbuduj binarkę:
 go build -o EdwardBot_LITE .
 ./EdwardBot_LITE
 ```
+
+## CI
+
+Workflow [CI](https://github.com/Edward-Developers/EdwardBot_LITE/actions/workflows/ci.yml)
+uruchamia się przy pushach i pull requestach na gałęzie `dev`, `fix/**`
+i `chore/**`. Sprawdza kolejno: formatowanie (`gofmt -l .`), `go vet ./...`,
+budowanie (`go build ./...`) i testy (`go test ./...`). Wyniki przebiegów
+widać w zakładce
+[Actions](https://github.com/Edward-Developers/EdwardBot_LITE/actions).
