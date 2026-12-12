@@ -56,10 +56,18 @@ func MessageCreate(s *discordgo.Session, m *discordgo.MessageCreate) {
 		information.Ping(s, m)
 	case "help":
 		information.Help(s, m, prefix)
-	case "bank":
+	case "bank", "balance":
 		economy.Bank(s, m)
 	case "shop":
-		economy.Shop(s, m)
+		economy.Shop(s, m, prefix)
+	case "buy":
+		economy.Buy(s, m, prefix, args)
+	case "inventory", "inv":
+		economy.Inventory(s, m, prefix)
+	case "pay":
+		economy.Pay(s, m, prefix, args)
+	case "top":
+		economy.Top(s, m, prefix)
 	case "work":
 		economy.Work(s, m)
 	case "prefix":
