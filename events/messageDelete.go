@@ -7,5 +7,5 @@ import (
 var DeleteMessages []interface{}
 
 func MessageDelete(s *discordgo.Session, m *discordgo.MessageDelete) {
-	
+
 }
