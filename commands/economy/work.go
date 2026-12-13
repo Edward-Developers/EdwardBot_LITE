@@ -47,7 +47,7 @@ func Work(s *discordgo.Session, m *discordgo.MessageCreate) {
 	res, err := r.Table("Economies").
 		Filter(func(row r.Term) r.Term {
 			return row.Field("id").Eq(m.Author.ID).
-				And(row.Field("LAST_WORK").Default(0).Le(now-cooldownSeconds))
+				And(row.Field("LAST_WORK").Default(0).Le(now - cooldownSeconds))
 		}).
 		Update(update).
 		RunWrite(database.Session)
