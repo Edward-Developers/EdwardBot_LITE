@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/bwmarrin/discordgo"
-	r "gopkg.in/rethinkdb/rethinkdb-go.v6"
+	rethinkdb "gopkg.in/rethinkdb/rethinkdb-go.v6"
 )
 
 // Panel webowy z logowaniem przez Discord OAuth2. Sesje żyją tylko
@@ -364,14 +364,14 @@ func guildsPage(dg *discordgo.Session) http.HandlerFunc {
 // handler wiadomości: brak wiersza tworzy ustawienia domyślne.
 func guildPrefix(guildID string) string {
 	prefix := "."
-	cursor, err := r.Table("Settings").Get(guildID).Run(database.Session)
+	cursor, err := rethinkdb.Table("Settings").Get(guildID).Run(database.Session)
 	if err != nil {
 		return prefix
 	}
 	defer cursor.Close()
 	var row interface{}
 	if err := cursor.One(&row); err != nil {
-		if errors.Is(err, r.ErrEmptyResult) {
+		if errors.Is(err, rethinkdb.ErrEmptyResult) {
 			database.EnsureSettings(guildID, database.Session)
 		}
 		return prefix
@@ -416,7 +416,7 @@ func guildPage(dg *discordgo.Session) http.HandlerFunc {
 				message = "Prefix musi mieć od 1 do 5 znaków."
 			} else {
 				database.EnsureSettings(guildID, database.Session)
-				err := r.Table("Settings").Get(guildID).Update(map[string]interface{}{
+				err := rethinkdb.Table("Settings").Get(guildID).Update(map[string]interface{}{
 					"PREFIX": newPrefix,
 				}).Exec(database.Session)
 				if err != nil {
