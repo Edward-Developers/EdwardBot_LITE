@@ -6,15 +6,9 @@ import (
 	"net"
 	"net/http"
 	"runtime"
-	"time"
-)
 
-func greet(w http.ResponseWriter, r *http.Request) {
-	_, err := fmt.Fprintf(w, "Hello World! %s", time.Now())
-	if err != nil {
-		return
-	}
-}
+	"github.com/bwmarrin/discordgo"
+)
 
 // stats pokazuje zużycie pamięci tylko zapytaniom z localhost
 func stats(w http.ResponseWriter, r *http.Request) {
@@ -32,11 +26,17 @@ func stats(w http.ResponseWriter, r *http.Request) {
 }
 
 // Start uruchamia serwer HTTP w tle i zwraca go, żeby main mógł go
-// czysto zamknąć przez Shutdown przy sygnale zakończenia.
-func Start() *http.Server {
+// czysto zamknąć przez Shutdown przy sygnale zakończenia. Sesja
+// discordgo jest potrzebna panelowi do listy serwerów bota.
+func Start(dg *discordgo.Session) *http.Server {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", greet)
+	mux.HandleFunc("/", home)
 	mux.HandleFunc("/stats", stats)
+	mux.HandleFunc("/login", login)
+	mux.HandleFunc("/callback", callback)
+	mux.HandleFunc("/logout", logout)
+	mux.HandleFunc("/guilds", guildsPage(dg))
+	mux.HandleFunc("/guild", guildPage(dg))
 	server := &http.Server{
 		Addr:    ":" + config.WebPort,
 		Handler: mux,

@@ -54,8 +54,37 @@ Skopiuj `.env.example` do `.env` i uzupełnij wartości:
 | `LAVALINK_PASSWORD` | hasło węzła Lavalink |
 | `LAVALINK_SECURE` | `true` tylko dla połączenia przez TLS |
 | `WEB_PORT` | port prostego serwera HTTP (domyślnie 7070) |
+| `DISCORD_CLIENT_ID` | Client ID aplikacji Discord (panel webowy, opcjonalnie) |
+| `DISCORD_CLIENT_SECRET` | Client Secret aplikacji Discord (panel webowy, tylko w `.env`) |
+| `DISCORD_REDIRECT_URL` | pełny adres callbacku panelu, np. `http://localhost:7070/callback` |
+| `WEB_SECURE_COOKIE` | `true` tylko, gdy panel działa po HTTPS |
 
 Pliku `.env` nie commituj — jest w `.gitignore`.
+
+## Panel webowy
+
+Panel działa pod adresem serwera HTTP bota (port `WEB_PORT`).
+Umożliwia logowanie przez Discord OAuth2, podgląd serwerów, którymi
+zarządzasz i na których jest bot, oraz zmianę prefixu serwera
+(zapis do tej samej tabeli ustawień co komenda `.prefix`).
+
+Jak włączyć:
+
+1. Ustaw `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`
+   i `DISCORD_REDIRECT_URL` w `.env`. Client ID i Secret znajdziesz
+   w Discord Developer Portal przy tej samej aplikacji co token bota.
+2. W portalu (OAuth2 > Redirects) dodaj dokładnie ten sam adres,
+   który podałeś w `DISCORD_REDIRECT_URL`, np.
+   `http://localhost:7070/callback`.
+3. Zrestartuj bota i otwórz stronę główną panelu — pojawi się
+   przycisk „Zaloguj przez Discord”.
+
+Gdy zmienne OAuth nie są ustawione, panel działa jak dotąd,
+a strona główna pokazuje komunikat o braku konfiguracji logowania.
+
+Uwagi: sesje panelu są trzymane w pamięci bota, więc restart bota
+wylogowuje użytkowników. Sekretu aplikacji nie wpisuj nigdzie poza
+`.env`.
 
 ## Uruchomienie
 
