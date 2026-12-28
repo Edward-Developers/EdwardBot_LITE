@@ -75,7 +75,7 @@ func main() {
 	modules.Lavalink = lava
 
 	// Serwer HTTP działa w tle, żeby główny wątek mógł czekać na sygnał.
-	server := webpage.Start()
+	server := webpage.Start(dg)
 
 	sc := make(chan os.Signal, 1)
 	signal.Notify(sc, syscall.SIGINT, syscall.SIGTERM, os.Interrupt)
